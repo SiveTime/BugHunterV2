@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Hunter v2 - Code Completion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Troll Assistant -->
+    <div id="troll-assistant" class="hidden">
+        <div class="speech-bubble" id="troll-message">Halo! Mau kubantu merusak kodemu?</div>
+        <div class="assistant-body">🤖</div>
+    </div>
+    
+    <!-- Troll Fake Loading -->
+    <div class="fake-loading-overlay" id="loading-overlay">
+        <div class="loading-text">Compiling... (99%)</div>
+        <div class="loading-bar"><div class="loading-progress"></div></div>
+        <div class="loading-subtext" id="loading-subtext">Menunggu mukjizat...</div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Bug Hunter v2</h1>
+            <span class="level-indicator">Level: <span id="current-level">1</span>/5</span>
+        </header>
+
+        <main class="ide-container">
+            <aside class="sidebar">
+                <h3>Levels</h3>
+                <ul id="level-list">
+                    <li class="active" onclick="loadLevel(1)">1. Syntax Error</li>
+                    <li onclick="loadLevel(2)">2. Logic Bug</li>
+                    <li onclick="loadLevel(3)">3. Code Completion</li>
+                    <li onclick="loadLevel(4)">4. Looping</li>
+                    <li onclick="loadLevel(5)">5. Conditionals</li>
+                </ul>
+            </aside>
+
+            <div class="editor-section">
+                <div class="editor-header">
+                    <span class="tab">script.js</span>
+                    <button class="run-btn" id="run-btn">▶ Run Code</button>
+                </div>
+                
+                <div class="code-area">
+                    <div class="line-numbers" id="line-numbers">1<br>2<br>3<br>4<br>5</div>
+                    <textarea id="code-editor" spellcheck="false"></textarea>
+                </div>
+
+                <div class="console-section">
+                    <div class="console-header">Console Output</div>
+                    <div id="console-output" class="console-content">Ready...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

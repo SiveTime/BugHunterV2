@@ -1,0 +1,320 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+header {
+    background-color: #333333;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #444;
+}
+
+h1 {
+    font-size: 1.2rem;
+    color: #4fc1ff;
+    letter-spacing: 1px;
+}
+
+.level-indicator {
+    font-weight: bold;
+    color: #89d185;
+}
+
+.ide-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 220px;
+    background-color: #252526;
+    padding: 15px;
+    border-right: 1px solid #444;
+}
+
+.sidebar h3 {
+    font-size: 0.9rem;
+    color: #858585;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    transition: background-color 0.2s;
+}
+
+.sidebar li:hover {
+    background-color: #2a2d2e;
+}
+
+.sidebar li.active {
+    background-color: #37373d;
+    color: #ffffff;
+    border-left: 3px solid #007acc;
+}
+
+.editor-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-header {
+    background-color: #2d2d2d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #444;
+}
+
+.tab {
+    background-color: #1e1e1e;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    border-right: 1px solid #444;
+    border-top: 2px solid #007acc;
+}
+
+.run-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin-right: 15px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+    position: relative; /* For troll logic */
+}
+
+.run-btn:hover {
+    background-color: #45a049;
+}
+
+.code-area {
+    display: flex;
+    flex: 2;
+    background-color: #1e1e1e;
+    overflow: hidden;
+}
+
+.line-numbers {
+    padding: 15px 10px;
+    background-color: #1e1e1e;
+    color: #858585;
+    text-align: right;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    border-right: 1px solid #444;
+    user-select: none;
+}
+
+#code-editor {
+    flex: 1;
+    background-color: #1e1e1e;
+    color: #ce9178;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 15px;
+    border: none;
+    resize: none;
+    outline: none;
+    white-space: pre;
+}
+
+.console-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #444;
+    background-color: #1e1e1e;
+}
+
+.console-header {
+    background-color: #2d2d2d;
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    color: #e7e7e7;
+    border-bottom: 1px solid #444;
+}
+
+.console-content {
+    padding: 15px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    overflow-y: auto;
+    color: #cccccc;
+    flex: 1;
+}
+
+.console-content .error { color: #f14c4c; margin-bottom: 5px; }
+.console-content .success { color: #89d185; margin-bottom: 5px;}
+.console-content .normal { margin-bottom: 5px; }
+
+/* Troll Elements Styles */
+#troll-assistant {
+    position: fixed;
+    bottom: -200px;
+    right: 30px;
+    z-index: 1000;
+    transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+#troll-assistant.visible {
+    bottom: 30px;
+}
+
+.speech-bubble {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    max-width: 250px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    font-weight: bold;
+    font-size: 0.95rem;
+    position: relative;
+    border: 2px solid #007acc;
+}
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    right: 25px;
+    border-width: 12px 12px 0;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.95) transparent transparent transparent;
+}
+.speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    right: 23px;
+    border-width: 15px 14px 0;
+    border-style: solid;
+    border-color: #007acc transparent transparent transparent;
+    z-index: -1;
+}
+
+.assistant-body {
+    font-size: 4rem;
+    animation: bounce 2s infinite, float 3s ease-in-out infinite;
+    filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.5));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+.fake-loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.fake-loading-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.loading-text {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #4fc1ff;
+    font-family: 'Consolas', monospace;
+    font-weight: bold;
+}
+
+.loading-subtext {
+    margin-top: 15px;
+    font-size: 1rem;
+    color: #858585;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.fake-loading-overlay.active .loading-subtext {
+    opacity: 1;
+    transition-delay: 2s; /* Show up slowly after waiting at 99% */
+}
+
+.loading-bar {
+    width: 400px;
+    height: 25px;
+    background: #252526;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid #444;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #007acc, #4fc1ff);
+    transition: width 3s cubic-bezier(0.1, 0.7, 1.0, 0.1);
+    box-shadow: 0 0 10px #4fc1ff;
+}
+
+/* Shake animation for errors */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+.shake {
+    animation: shake 0.4s ease-in-out;
+}
